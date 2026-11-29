@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>印刷ビュー — kintone 一括印刷 PrintPack</title>
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+<div class="pp-screen-bar">
+  <span class="pp-bar-title">PrintPack 印刷ビュー</span>
+  <button id="printBtn" type="button">印刷する</button>
+  <span class="pp-bar-note">PDFで保存する場合は、印刷ダイアログの送信先で「PDFに保存」を選んでください。</span>
+</div>
+<main id="sheet"></main>
+<div id="empty" class="pp-empty-view" hidden>
+  印刷データがありません。kintone の一覧画面でレコードを選んで「選択分を印刷ビューで開く」を押してください。
+</div>
+<script src="lib.js"></script>
+<script src="print.js"></script>
+</body>
+</html>

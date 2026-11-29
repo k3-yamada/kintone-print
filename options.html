@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>設定 — kintone 一括印刷 PrintPack</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+<h1>PrintPack 設定</h1>
+
+<section>
+  <h2>帳票のヘッダー</h2>
+  <label>会社名（帳票の右上に表示します）
+    <input id="companyName" type="text" placeholder="例: 株式会社サンプル">
+  </label>
+  <label>帳票タイトル（空欄の場合は「レコード帳票」）
+    <input id="reportTitle" type="text" placeholder="例: 請求一覧">
+  </label>
+</section>
+
+<section>
+  <h2>カスタムドメイン</h2>
+  <p class="desc">
+    標準ドメイン（*.cybozu.com / *.kintone.com）は追加不要です。
+    独自ドメインで kintone を運用している場合だけ、そのドメインを追加してください。
+    追加したドメインへのアクセス許可は、そのドメインに対してのみ求めます。
+  </p>
+  <div class="row">
+    <input id="domainInput" type="text" placeholder="例: kintone.example.co.jp">
+    <button id="addDomainBtn" type="button">追加して許可を求める</button>
+  </div>
+  <div id="domainMsg" class="msg"></div>
+  <ul id="domainList"></ul>
+</section>
+
+<section>
+  <h2>アプリごとの項目設定</h2>
+  <p class="desc">
+    アプリごとに、印刷する項目の順序と表示/非表示を決められます。
+    項目コードは kintone のアプリ設定で確認できます。
+    「表示順」に項目コードを並べた順で印刷します。「表示順だけ印刷」を有効にすると、
+    並べた項目以外は印刷しません。
+  </p>
+  <label>アプリID
+    <input id="appId" type="text" inputmode="numeric" placeholder="例: 123">
+  </label>
+  <label>表示順（項目コードを1行に1つ）
+    <textarea id="appOrder" rows="6" placeholder="会社名&#10;担当者&#10;金額"></textarea>
+  </label>
+  <label>印刷しない項目（項目コードを1行に1つ）
+    <textarea id="appHidden" rows="4" placeholder="内部メモ"></textarea>
+  </label>
+  <label class="check">
+    <input id="appHideOthers" type="checkbox"> 表示順だけ印刷する
+  </label>
+  <div class="row">
+    <button id="saveAppBtn" type="button">このアプリの設定を保存</button>
+    <button id="deleteAppBtn" type="button">このアプリの設定を削除</button>
+  </div>
+  <div id="appMsg" class="msg"></div>
+  <div id="appList"></div>
+</section>
+
+<div class="row">
+  <button id="saveBtn" type="button" class="primary">ヘッダー設定を保存</button>
+  <span id="saveMsg" class="msg"></span>
+</div>
+</main>
+<script src="lib.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

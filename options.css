@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: #1f2937;
+  background: #f9fafb;
+}
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 20px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+label { display: block; margin-bottom: 12px; font-size: 13px; }
+label.check { display: flex; gap: 6px; align-items: center; }
+input[type="text"], textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+.row { display: flex; gap: 10px; align-items: center; }
+.row input { flex: 1; margin-top: 0; }
+button {
+  padding: 7px 14px;
+  border: 1px solid #c7d2fe;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+button.primary { background: #2f5fd0; color: #fff; border-color: #2f5fd0; }
+.desc { font-size: 12.5px; color: #4b5563; line-height: 1.7; }
+.msg { font-size: 12.5px; color: #065f46; min-height: 1.2em; }
+.msg.error { color: #b91c1c; }
+ul { padding-left: 20px; }
+ul li { margin-bottom: 6px; font-size: 13px; }
+ul li button { margin-left: 10px; padding: 2px 8px; font-size: 12px; }
+#appList { font-size: 12.5px; color: #374151; line-height: 1.8; }

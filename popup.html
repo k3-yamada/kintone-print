@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>kintone 一括印刷 PrintPack</h1>
+<div id="status" class="status">確認しています…</div>
+<div class="actions">
+  <button id="activateBtn" type="button" hidden>このページで有効化する</button>
+  <button id="optionsBtn" type="button">設定を開く</button>
+</div>
+<section class="help">
+  <h2>使い方</h2>
+  <ol>
+    <li>kintone の一覧画面を開きます</li>
+    <li>印刷したいレコードにチェックを付けます</li>
+    <li>一覧上の「選択分を印刷ビューで開く」を押します</li>
+    <li>印刷ビューで「印刷する」を押します（PDF保存もここからできます）</li>
+  </ol>
+  <p class="note">カスタムドメインの kintone では、設定でドメインを追加し、このポップアップの「このページで有効化する」から使います。</p>
+</section>
+<script src="lib.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

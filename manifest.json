@@ -1,0 +1,50 @@
+{
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "PrintPack を開く"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "lib.js",
+        "content.js"
+      ],
+      "matches": [
+        "https://*.cybozu.com/k/*",
+        "https://*.kintone.com/k/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "kintone の一覧画面で選んだ複数レコードを、A4帳票レイアウトで一括印刷できます。レコードデータはブラウザ内でのみ処理し、外部送信しません。",
+  "host_permissions": [
+    "https://*.cybozu.com/*",
+    "https://*.kintone.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "kintone 一括印刷 PrintPack",
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "options_page": "options.html",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "version": "0.1.0"
+}

@@ -1,0 +1,83 @@
+/* PrintPack 印刷ビュー */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: #1f2937;
+  background: #e5e7eb;
+}
+
+.pp-screen-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #1e3a8a;
+  color: #fff;
+  position: sticky;
+  top: 0;
+}
+.pp-screen-bar .pp-bar-title { font-weight: bold; }
+.pp-screen-bar button {
+  padding: 6px 18px;
+  background: #fff;
+  color: #1e3a8a;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.pp-bar-note { font-size: 12px; opacity: 0.9; }
+
+#sheet {
+  max-width: 210mm;
+  margin: 16px auto;
+  background: #fff;
+  padding: 15mm;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pp-doc-header { margin-bottom: 10mm; }
+.pp-company { font-size: 11pt; text-align: right; }
+.pp-title { font-size: 16pt; margin: 4mm 0 2mm; border-bottom: 2px solid #1e3a8a; padding-bottom: 2mm; }
+.pp-meta { font-size: 9pt; color: #4b5563; display: flex; gap: 16px; }
+
+.pp-block { margin-bottom: 10mm; }
+.pp-block-title { font-size: 12pt; margin: 0 0 3mm; color: #1e3a8a; }
+
+.pp-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.pp-table th, .pp-table td {
+  border: 1px solid #9ca3af;
+  padding: 4px 8px;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.pp-table th { width: 32%; background: #eff6ff; font-weight: bold; }
+.pp-table td { white-space: normal; }
+
+.pp-subtable { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.pp-subtable th, .pp-subtable td { border: 1px solid #d1d5db; padding: 3px 6px; }
+.pp-subtable th { background: #f3f4f6; width: auto; }
+.pp-note { font-size: 8.5pt; color: #6b7280; margin-top: 2px; }
+.pp-empty { color: #9ca3af; }
+.pp-empty-view { max-width: 210mm; margin: 40px auto; padding: 24px; background: #fff; font-size: 13px; }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+  body { background: #fff; }
+  .pp-screen-bar { display: none; }
+  #sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .pp-page-break { break-before: page; page-break-before: always; }
+  .pp-block { break-inside: avoid-page; }
+  .pp-table tr { break-inside: avoid; }
+}
